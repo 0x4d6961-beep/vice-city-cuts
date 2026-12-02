@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VICE CITY CUTS – First Edition Short-Film Event</title>
+<meta name="description" content="VICE CITY CUTS is a short-film event by WaveZ Club, Electrical Department, Djilali Liabes University. Apply with your crew for the first edition.">
+<meta name="theme-color" content="#120a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="splash"><div><small>WELCOME TO LEONIDA</small><h1>VICE CITY CUTS</h1><div class="load"><i></i></div></div></div>
+<div id="progress"></div>
+
+<nav id="nav">
+  <a class="logo" href="#home">VICE&nbsp;CITY&nbsp;CUTS</a>
+  <div>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#timeline">Timeline</a><a href="#faq">FAQ</a><a class="nav-register" href="#register">Register</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="film">
+    <video id="bgVideo" muted loop playsinline preload="auto"></video>
+    <img id="heroArt" class="hero-art" src="vice-city-background.svg" alt="">
+    <div class="motion-layers" aria-hidden="true">
+      <i class="cloud cloud-one"></i><i class="cloud cloud-two"></i>
+      <i class="light-streak streak-one"></i><i class="light-streak streak-two"></i><i class="light-streak streak-three"></i>
+    </div>
+  </div>
+  <div class="grain"></div><div class="vignette"></div>
+  <div class="bar top"></div><div class="bar bottom"></div>
+  <div class="hero-in" id="heroIn">
+    <small class="kicker">FIRST EDITION / DECEMBER 2026</small>
+    <h1 class="title">VICE CITY<br>CUTS</h1>
+    <p>A short-film showdown for crews with a story to tell.<br>Find the angle. Get the shot. Make the final cut.</p>
+    <div class="cta"><a href="#register" class="btn">APPLY YOUR CREW</a><a href="#timeline" class="btn secondary">SEE THE TIMELINE</a><span class="pill" id="countdown">…</span></div>
+  </div>
+  <a class="scroll" href="#about">SCROLL<i></i></a>
+</header>
+
+<div class="ticker"><div><span>★ ONE CREW · ONE SHORT FILM</span><span>★ 4 MEMBERS PER APPLICATION</span><span>★ 9:00 → 16:00 MAKE THE CUT</span><span>★ FINAL CREWS SELECTED BY ORGANIZERS</span><span>★ ONE CREW · ONE SHORT FILM</span><span>★ 4 MEMBERS PER APPLICATION</span><span>★ 9:00 → 16:00 MAKE THE CUT</span><span>★ FINAL CREWS SELECTED BY ORGANIZERS</span></div></div>
+
+<main>
+<section id="about">
+  <h2 class="reveal">ABOUT THE <b>EVENT</b></h2>
+  <div class="about-copy reveal">
+    <p>VICE CITY CUTS is a one-day short-film challenge and the first edition of this event. It is created by WaveZ Club, a club under the Electrical Department at Djilali Liabes University (University Campus).</p>
+    <p>Bring your crew, shape an idea into a story, and make a film together in seven hours.</p>
+    <p>Applications are collected first. The organizers will review them and choose the final crews; submitted teams are not listed publicly. Selected crews will screen their films, meet the judges, and celebrate the results.</p>
+  </div>
+  <div class="organizer reveal">
+    <img src="1000015062_4c91367652dff206d68cf88b6ff72816-03_04_2026_19_02_57_20261117_185822_0000.png" alt="WaveZ Club logo">
+    <div><span>ORGANIZED BY</span><strong>WaveZ Club</strong><small>Electrical Department<br>Djilali Liabes University · University Campus</small></div>
+    <span class="edition">1<sup>ST</sup><small>EDITION</small></span>
+  </div>
+  <div class="stats">
+    <div class="reveal"><b data-n="4">0</b><span>Members per crew</span></div>
+    <div class="reveal"><b data-n="7">0</b><span>Hours to create</span></div>
+    <div class="reveal"><b data-n="10">0</b><span>Crews selected</span></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2 class="reveal">THE <b>TIMELINE</b></h2>
+  <ol class="tl" id="tl">
+    <li class="reveal"><time>09:00<em>16:00</em></time><div><h3>Scope · Shoot · Cut</h3><p>Seven hours. One crew. One final cut.</p></div></li>
+    <li class="reveal"><time>16:00<em>17:00</em></time><div><h3>Screening</h3><p>Lights down. Every selected crew's film hits the big screen.</p></div></li>
+    <li class="reveal"><time>17:00<em>17:15</em></time><div><h3>Judging</h3><p>The judges lock in the verdict.</p></div></li>
+    <li class="reveal"><time>17:15<em>18:00</em></time><div><h3>Ratings &amp; Rewards</h3><p>Scores revealed. Winners crowned. Mission passed.</p></div></li>
+  </ol>
+</section>
+
+<section id="faq">
+  <h2 class="reveal">FREQUENTLY ASKED <b>QUESTIONS</b></h2>
+  <div class="faq-list reveal">
+    <details>
+      <summary>How many people should be in a crew?</summary>
+      <p>Each application is for a crew of four. Add all four members when you apply.</p>
+    </details>
+    <details>
+      <summary>Does applying guarantee a place?</summary>
+      <p>No. Organizers review applications and select up to 10 crews. They will contact selected teams directly.</p>
+    </details>
+    <details>
+      <summary>What will our crew make?</summary>
+      <p>A short film made during the event. You will have seven hours to develop, shoot, and edit your final cut.</p>
+    </details>
+    <details>
+      <summary>What happens after the creative session?</summary>
+      <p>Films are screened from 16:00, followed by judging and rewards.</p>
+    </details>
+    <details>
+      <summary>Where is the event, and is there a fee?</summary>
+      <p>The event is organized at the University Campus of Djilali Liabes University. Check with WaveZ Club for the exact room and fee details.</p>
+    </details>
+    <details>
+      <summary>Can we change our application after submitting?</summary>
+      <p>The website does not currently offer edits. Contact the organizers if your crew needs to correct its application.</p>
+    </details>
+  </div>
+</section>
+
+<section id="register">
+  <h2 class="reveal">BRING YOUR <b>CREW</b></h2>
+  <p class="section-intro reveal">Send in your application. The selected crews will be contacted by the organizers.</p>
+  <div class="card reveal">
+    <div class="field"><label for="teamName">Team name</label><input id="teamName" maxlength="40" placeholder="e.g. Leonida Lens"></div>
+    <div class="members" id="members"></div>
+    <p class="hint">Phone / email is private and only organizers can see it. Instagram and website are optional. Submitted crews are not shown publicly.</p>
+    <button id="submit" class="btn" disabled>REGISTER TEAM</button>
+    <div id="msg" class="msg"></div>
+  </div>
+</section>
+
+<section id="admin" hidden>
+  <h2>ORGANIZER <b>PANEL</b></h2>
+  <div class="card admin-login">
+    <p>Organizer sign-in</p>
+    <div id="adminCredentials">
+      <label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username">
+      <label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password">
+      <button id="adminLoginButton" class="btn">SIGN IN</button>
+    </div>
+    <button id="adminLogoutButton" class="btn ghost" hidden>SIGN OUT</button>
+    <div id="adminMsg" class="msg" aria-live="polite"></div>
+  </div>
+  <div id="adminPanel" class="card admin-panel" hidden>
+    <p>Applications are private. Review each crew and select up to 10 for the event.</p>
+    <div class="scrollx"><table id="adminTable"></table></div>
+    <button id="csv" class="btn ghost">DOWNLOAD CSV</button>
+  </div>
+</section>
+</main>
+
+<div id="toast"><small>MISSION PASSED</small><b>TEAM REGISTERED</b></div>
+<footer>VICE CITY CUTS · First edition by WaveZ Club, Electrical Department, Djilali Liabes University. Fan-made event; not affiliated with Rockstar Games or Take-Two Interactive.</footer>
+<script>
+  window.VCC_SUPABASE_URL = 'https://qiaubiazoydboltuepnw.supabase.co';
+  window.VCC_SUPABASE_ANON_KEY = 'sb_publishable_Ad8Y4sxkHpKj_WT5tFjU2w_wgboLfCW';  
+</script>
+<script src="script.js"></script>
+</body>
+</html>
