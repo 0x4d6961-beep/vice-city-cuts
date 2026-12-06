@@ -1,24 +1,15 @@
 /* ============ CONFIG – edit these ============ */
 const CONFIG = {
   EVENT_DATE: new Date(2026, 11, 12, 9, 0),  // year, month (0 = Jan), day, hour, minute
-  MEMBERS_PER_TEAM: 4,
-  VIDEO_SRC: ""   // Optional licensed video replaces the original animated island artwork
+  MEMBERS_PER_TEAM: 4
 };
 /* ============================================= */
 const $ = s => document.querySelector(s);
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (CONFIG.VIDEO_SRC) {
-  const v = $('#bgVideo');
-  v.src = CONFIG.VIDEO_SRC;
-  v.style.display = 'block';
-  $('#heroArt').style.display = 'none';
-  v.play().catch(() => {});
-}
-
 /* ---------- Scroll & motion ---------- */
-addEventListener('load', () => setTimeout(() => $('#splash').classList.add('done'), 1500));
+addEventListener('load', () => setTimeout(() => $('#splash').classList.add('done'), 2200));
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
 const watch = () => document.querySelectorAll('.reveal:not(.in)').forEach(n => io.observe(n));
 const counters = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; counters.unobserve(e.target);
@@ -28,6 +19,7 @@ function onScroll() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   $('#progress').style.width = (y / max * 100) + '%'; $('#nav').classList.toggle('s', y > 40);
   const hi = $('#heroIn'); if (y < innerHeight) { hi.style.transform = prefersReducedMotion ? 'none' : `translateY(${y * .35}px)`; hi.style.opacity = prefersReducedMotion ? 1 : 1 - y / (innerHeight * .8); }
+  const heroStill = $('#heroStill'); if (heroStill) heroStill.style.transform = prefersReducedMotion ? 'none' : `translate3d(0, ${Math.min(y * .14, 110)}px, 0) scale(1.08)`;
   const tl = $('#tl'), r = tl.getBoundingClientRect(); tl.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * .6 - r.top) / r.height)));
   tl.querySelectorAll('li').forEach(li => li.classList.toggle('active', li.getBoundingClientRect().top < innerHeight * .6));
 }
@@ -39,60 +31,81 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-/* ---------- Island ambience ---------- */
-const audioToggle = $('#audioToggle');
-const audioStatus = $('#audioStatus');
-const islandAudio = $('#islandAudio');
-islandAudio.volume = 0.04;
-islandAudio.playbackRate = 0.82;
-if ('preservesPitch' in islandAudio) islandAudio.preservesPitch = false;
+/* ---------- Quiet, interaction-triggered studio cues ---------- */
+const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+let cueContext;
+let launchCuePlayed = false;
 
-function updateAudioControl(playing) {
-  audioToggle.setAttribute('aria-pressed', String(playing));
-  audioToggle.innerHTML = playing
-    ? '<span aria-hidden="true">♫</span> PAUSE ISLAND AMBIENCE'
-    : '<span aria-hidden="true">♫</span> PLAY ISLAND AMBIENCE';
-  audioStatus.textContent = playing
-    ? 'Quiet forest wind · playing'
-    : 'Quiet forest wind · off';
+function getCueContext() {
+  if (!AudioContextConstructor) return null;
+  if (!cueContext) cueContext = new AudioContextConstructor();
+  return cueContext;
 }
 
-function audioErrorMessage(error, action) {
-  if (error instanceof DOMException && error.name === 'NotSupportedError') {
-    return 'Audio unavailable. Deploy assets/forest-wind-quiet-loop.wav with the site.';
-  }
-  return error instanceof Error ? action + ': ' + error.message : action + '.';
+function playFieldClick() {
+  const context = getCueContext();
+  if (!context) return;
+  if (context.state === 'suspended') context.resume();
+  const oscillator = context.createOscillator(), gain = context.createGain(), now = context.currentTime;
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(1150, now);
+  oscillator.frequency.exponentialRampToValueAtTime(720, now + .025);
+  gain.gain.setValueAtTime(.025, now);
+  gain.gain.exponentialRampToValueAtTime(.0001, now + .03);
+  oscillator.connect(gain); gain.connect(context.destination);
+  oscillator.start(now); oscillator.stop(now + .03);
 }
 
-if (window.location.protocol === 'file:') {
-  audioToggle.disabled = true;
-  audioStatus.textContent = 'Open the site over HTTP/HTTPS to test ambience.';
-} else {
-  islandAudio.play().then(() => updateAudioControl(!islandAudio.paused)).catch(error => {
-    if (error instanceof DOMException && error.name === 'NotAllowedError') {
-      audioStatus.textContent = 'Autoplay blocked by browser · tap to play';
-    } else {
-      audioStatus.textContent = audioErrorMessage(error, 'Could not load ambience');
+function playCameraShutter(strength = 1) {
+  const context = getCueContext();
+  if (!context) return;
+  launchCuePlayed = true;
+  if (context.state === 'suspended') context.resume();
+  const now = context.currentTime;
+  const click = context.createOscillator(), clickGain = context.createGain();
+  click.type = 'triangle';
+  click.frequency.setValueAtTime(1450, now);
+  click.frequency.exponentialRampToValueAtTime(520, now + .035);
+  clickGain.gain.setValueAtTime(.05 * strength, now);
+  clickGain.gain.exponentialRampToValueAtTime(.0001, now + .04);
+  click.connect(clickGain); clickGain.connect(context.destination);
+  click.start(now); click.stop(now + .04);
+
+  const buffer = context.createBuffer(1, Math.floor(context.sampleRate * .085), context.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * (1 - i / samples.length);
+  const noise = context.createBufferSource(), filter = context.createBiquadFilter(), noiseGain = context.createGain();
+  filter.type = 'highpass'; filter.frequency.value = 900;
+  noiseGain.gain.setValueAtTime(.025 * strength, now);
+  noiseGain.gain.exponentialRampToValueAtTime(.0001, now + .085);
+  noise.buffer = buffer;
+  noise.connect(filter); filter.connect(noiseGain); noiseGain.connect(context.destination);
+  noise.start(now); noise.stop(now + .085);
+}
+
+async function tryLaunchShutter() {
+  if (launchCuePlayed) return;
+  const context = getCueContext();
+  if (!context) return;
+  if (context.state === 'suspended') {
+    try {
+      await context.resume();
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'NotAllowedError') return;
+      throw error;
     }
-  });
+  }
+  if (context.state === 'running' && !launchCuePlayed) playCameraShutter(2);
 }
 
-audioToggle.addEventListener('click', async () => {
-  if (window.location.protocol === 'file:') return;
-  audioToggle.disabled = true;
-  try {
-    if (islandAudio.paused) {
-      await islandAudio.play();
-      updateAudioControl(true);
-    } else {
-      islandAudio.pause();
-      updateAudioControl(false);
-    }
-  } catch (error) {
-    audioStatus.textContent = audioErrorMessage(error, 'Could not play ambience');
-  } finally {
-    audioToggle.disabled = false;
-  }
+function requestLaunchShutter() {
+  tryLaunchShutter().catch(error => console.error('Could not play launch shutter:', error));
+}
+
+addEventListener('load', () => {
+  requestLaunchShutter();
+  document.addEventListener('pointerdown', requestLaunchShutter, { once: true, capture: true });
+  document.addEventListener('keydown', requestLaunchShutter, { once: true, capture: true });
 });
 
 /* ---------- Supabase backend ---------- */
@@ -128,6 +141,23 @@ const N = CONFIG.MEMBERS_PER_TEAM;
     box.append(m);
   }
 })();
+document.querySelectorAll('#register input').forEach(input => {
+  let pointerCue = false;
+  input.addEventListener('pointerdown', () => {
+    pointerCue = true;
+    playFieldClick();
+  });
+  input.addEventListener('focus', () => {
+    if (pointerCue) {
+      pointerCue = false;
+      return;
+    }
+    playFieldClick();
+  });
+  input.addEventListener('pointerup', () => { pointerCue = false; });
+  input.addEventListener('pointercancel', () => { pointerCue = false; });
+});
+document.querySelector('.hero .btn[href="#register"]').addEventListener('click', () => playCameraShutter());
 const val = id => $('#' + id).value.trim();
 const msg = (t, c) => { const m = $('#msg'); m.textContent = t || ''; m.className = 'msg ' + (c || ''); };
 const insta = v => { v = v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, ''); return /^[A-Za-z0-9._]{1,30}$/.test(v) ? v : (v ? null : ''); };
@@ -135,7 +165,7 @@ const site = v => { if (!v) return ''; if (!/^https?:\/\//i.test(v)) v = 'https:
 
 function render() {
   const sub = $('#submit'); sub.disabled = !Store.ready;
-  sub.textContent = 'SUBMIT APPLICATION';
+  sub.textContent = 'CREATE REGISTRATION';
   watch();
 }
 $('#submit').onclick = async () => {
@@ -152,7 +182,7 @@ $('#submit').onclick = async () => {
   }
   try {
     await Store.register(name, leaderEmail, members);
-    msg('Application received. Organizers will review your crew.', 'ok');
+    msg('Crew registration received. Organizers will follow up with your team.', 'ok');
     document.querySelectorAll('#register input').forEach(i => i.value = '');
     const t = $('#toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3600);
   } catch (e) { msg('Registration failed: ' + (e.message || 'try again'), 'err'); }

@@ -3,148 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BEHIND THE LENS – First Edition Film Challenge</title>
-<meta name="description" content="Behind the Lens is a one-day short-film challenge by WaveZ Club. Gather a four-person crew and bring your story to the screen.">
-<meta name="keywords" content="Behind the Lens, film challenge, short film, filmmaking, WaveZ Club, Djilali Liabes University">
-<meta name="theme-color" content="#09140f">
+<title>BEHIND THE LENS | 30s Video Editing Challenge | Wavez Club</title>
+<meta name="description" content="Join Wavez Club's BEHIND THE LENS 30-second video editing challenge at the Faculty of Electrical Engineering, Djillali Liabes University, Sidi Bel Abbès.">
+<meta name="keywords" content="Behind the Lens, 30s Video Editing Challenge, video editing, filmmaking, Wavez Club, Djillali Liabes University, Sidi Bel Abbès">
+<meta name="theme-color" content="#0A0F1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div id="splash"><div><small>WAVEZ CLUB PRESENTS</small><h1>BEHIND THE LENS</h1><div class="load"><i></i></div></div></div>
+<div id="splash">
+  <div>
+    <small>30s VIDEO EDITING CHALLENGE</small>
+    <h1>BEHIND THE<br>LENS</h1>
+    <div class="boot-timeline" role="img" aria-label="Video-editing timeline assembling the opening sequence">
+      <div class="boot-ruler"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span></div>
+      <div class="boot-row"><b>V1</b><div class="boot-track"><i class="clip-a"></i><i class="clip-b"></i><i class="clip-c"></i></div></div>
+      <div class="boot-row"><b>A1</b><div class="boot-track audio-track"><i></i></div></div>
+      <i class="boot-playhead"></i>
+    </div>
+    <small class="boot-caption">ASSEMBLING OPENING SEQUENCE</small>
+  </div>
+</div>
 <div id="progress"></div>
 
 <nav id="nav">
-  <a class="logo" href="#home">BEHIND&nbsp;THE&nbsp;LENS</a>
+  <a class="logo" href="#home"><img src="1000015062_4c91367652dff206d68cf88b6ff72816-03_04_2026_19_02_57_20261117_185822_0000.png" alt=""><span>WAVEZ CLUB <small>CREATIVE STUDIO</small></span></a>
   <div>
-    <a href="#about">About</a><a href="#timeline">Schedule</a><a href="#faq">Info</a><a class="nav-register" href="#register">Register</a>
+    <a href="#about">Challenge</a><a href="#timeline">Timeline</a><a href="#faq">Rules</a><a class="nav-register" href="#register">Register</a>
   </div>
 </nav>
 
 <header class="hero" id="home">
-  <div class="film">
-    <video id="bgVideo" muted loop playsinline preload="auto"></video>
-    <img id="heroArt" class="hero-art" src="assets/palau-island.jpg" alt="">
-    <div class="motion-layers" aria-hidden="true">
-      <i class="mist mist-one"></i><i class="mist mist-two"></i>
-    </div>
-  </div>
+  <div class="film" aria-hidden="true"><img id="heroStill" src="Gemini_Generated_Image_pgy20qpgy20qpgy2.jfif" alt=""></div>
   <div class="grain"></div><div class="vignette"></div>
   <div class="bar top"></div><div class="bar bottom"></div>
+  <div class="hero-frame frame-tl"></div><div class="hero-frame frame-tr"></div>
+  <div class="hero-frame frame-bl"></div><div class="hero-frame frame-br"></div>
+  <div class="camera-status"><span class="rec-dot"></span> REC <span>4K</span><span>60 FPS</span><span class="focus-label">FOCUS ◇</span></div>
   <div class="hero-in" id="heroIn">
-    <small class="kicker">FIRST EDITION / DECEMBER 2026 / WAVEZ CLUB</small>
-    <h1 class="title">BEHIND THE LENS</h1>
-    <p>One island. Four filmmakers. Seven hours to make a story.<br>Bring your vision to the screen.</p>
-    <div class="cta"><a href="#register" class="btn">REGISTER YOUR TEAM</a><a href="#timeline" class="btn secondary">VIEW THE SCHEDULE</a><span class="pill" id="countdown">…</span></div>
+    <small class="kicker">ONE CREW · ONE DAY · ONE FINAL CUT</small>
+    <h1 class="title">BEHIND THE<br><span>LENS</span></h1>
+    <p>Film on campus. Shape your story in the edit. Deliver a final video no longer than 30 seconds.</p>
+    <div class="secret-theme"><span class="keyframe" aria-hidden="true">◆</span><div><small>PROJECT FILE 01 · THEME LOCKED</small><strong>SECRET THEME</strong><span>Revealed Saturday at 09:00 AM</span></div><code>00:00:30:00</code></div>
+    <div class="cta"><a href="#register" class="btn">REGISTER YOUR CREW <span aria-hidden="true">↗</span></a><a href="#timeline" class="btn secondary">VIEW THE TIMELINE</a><span class="countdown-label">KICKOFF IN</span><span class="pill" id="countdown" aria-live="polite">…</span></div>
   </div>
   <a class="scroll" href="#about">SCROLL<i></i></a>
+  <div class="hero-timecode"><span>SEQUENCE 01</span><span>00:00:00:00</span><span>A1 · SHUTTER FX</span><span>▶</span></div>
 </header>
 
-<div class="ticker"><div><span>★ YOUR STORY, YOUR VISION</span><span>★ 4 FILMMAKERS PER TEAM</span><span>★ 7 HOURS TO MAKE A FILM</span><span>★ BRING IT TO THE SCREEN</span><span>★ YOUR STORY, YOUR VISION</span><span>★ 4 FILMMAKERS PER TEAM</span><span>★ 7 HOURS TO MAKE A FILM</span><span>★ BRING IT TO THE SCREEN</span></div></div>
+<div class="ticker" aria-label="Challenge specifications"><div><span>30 SECONDS MAX</span><span>◆</span><span>7 HOURS</span><span>◆</span><span>ON-CAMPUS PRODUCTION</span><span>◆</span><span>30 SECONDS MAX</span><span>◆</span><span>7 HOURS</span><span>◆</span><span>ON-CAMPUS PRODUCTION</span><span>◆</span></div></div>
 
-<main class="island-file">
+<main class="challenge-page">
 <section id="about" class="briefing-section">
-  <div class="section-stamp reveal"><span>ABOUT THE EVENT</span><b>01 / OVERVIEW</b></div>
-  <h2 class="reveal">BEHIND THE LENS</h2>
+  <div class="section-stamp reveal"><span>01 — THE CHALLENGE</span><b>PROJECT OVERVIEW</b></div>
+  <h2 class="reveal">MAKE EVERY <b>FRAME COUNT.</b></h2>
   <div class="briefing-grid">
-  <div class="about-copy reveal">
-    <p>Behind the Lens is a one-day short-film challenge created by WaveZ Club, a club under the Electrical Department at Djilali Liabes University (University Campus).</p>
-    <p>Bring four people together and turn your creative vision into a short film in seven hours.</p>
-    <p>Applications are reviewed privately by the organizers, who will select up to 10 teams. Selected teams screen their films, meet the judges, and celebrate their work.</p>
-  </div>
-  <aside class="event-facts reveal" aria-label="Event details">
-    <span>EVENT FORMAT</span>
-    <h3>MAKE A FILM TOGETHER</h3>
-    <dl><div><dt>Date</dt><dd>12 DECEMBER 2026</dd></div><div><dt>Team size</dt><dd>FOUR PEOPLE</dd></div><div><dt>Film time</dt><dd>SEVEN HOURS</dd></div></dl>
-    <p>One day to create a story worth sharing.</p>
-  </aside>
+    <div class="about-copy reveal">
+      <p>Wavez Club invites student crews to create a complete 30-second video in one focused day of on-campus filming and post-production.</p>
+      <p>The theme stays under wraps until kickoff. Bring your ideas, your editing skills, and a crew ready to make something original.</p>
+      <p>Film at the Faculty of Electrical Engineering, Djillali Liabes University, Sidi Bel Abbès. The secret theme is revealed live at 09:00 AM.</p>
+    </div>
+    <aside class="event-facts reveal" aria-label="Challenge settings">
+      <span>PROJECT SETTINGS</span>
+      <h3>30s VIDEO CHALLENGE</h3>
+      <dl>
+        <div><dt>Theme reveal</dt><dd>SATURDAY · 09:00 AM</dd></div>
+        <div><dt>Final render</dt><dd>04:00 PM</dd></div>
+        <div><dt>Maximum runtime</dt><dd>00:00:30:00</dd></div>
+        <div><dt>Crew size</dt><dd>FOUR MEMBERS</dd></div>
+      </dl>
+      <p>ON-CAMPUS FILMING + POST-PRODUCTION</p>
+    </aside>
   </div>
   <div class="organizer reveal">
-    <img src="1000015062_4c91367652dff206d68cf88b6ff72816-03_04_2026_19_02_57_20261117_185822_0000.png" alt="WaveZ Club logo">
-    <div><span>ORGANIZED BY</span><strong>WaveZ Club</strong><small>Electrical Department<br>Djilali Liabes University · University Campus</small></div>
-    <span class="edition">1<sup>ST</sup><small>EDITION</small></span>
+    <div><span>ORGANIZED BY</span><strong>Wavez Club</strong><small>Faculty of Electrical Engineering<br>Djillali Liabes University · Sidi Bel Abbès</small></div>
+    <span class="edition">30<sup>S</sup><small>CHALLENGE</small></span>
   </div>
   <div class="stats">
-    <div class="reveal"><b data-n="4">0</b><span>Filmmakers per team</span></div>
-    <div class="reveal"><b data-n="7">0</b><span>Hours to make your film</span></div>
-    <div class="reveal"><b data-n="10">0</b><span>Teams selected</span></div>
+    <div class="reveal"><b data-n="30">0</b><span>Second final video</span></div>
+    <div class="reveal"><b data-n="7">0</b><span>Hours to create</span></div>
+    <div class="reveal"><b data-n="4">0</b><span>Crew members max</span></div>
   </div>
 </section>
 
 <section id="timeline" class="route-section">
-  <div class="section-stamp reveal"><span>EVENT SCHEDULE</span><b>02 / THE DAY</b></div>
-  <h2 class="reveal">YOUR DAY, <b>FRAME BY FRAME</b></h2>
-  <p class="route-intro reveal">A full day of filmmaking, screenings, and celebration.</p>
+  <div class="section-stamp reveal"><span>02 — PRODUCTION TIMELINE</span><b>00:00:30:00 DELIVERY</b></div>
+  <h2 class="reveal">FROM FIRST FRAME <b>TO FINAL RENDER.</b></h2>
+  <p class="route-intro reveal">Seven focused hours from the theme reveal to your exported cut.</p>
+  <div class="track-labels" aria-hidden="true"><span>V1</span><span>A1</span><span>PLAYHEAD</span></div>
   <ol class="tl" id="tl">
-    <li class="reveal"><span class="route-index">01</span><time>09:00<em>16:00</em></time><div><h3>Filming &amp; Editing</h3><p>Seven hours to develop, shoot, and edit your short film.</p></div></li>
-    <li class="reveal"><span class="route-index">02</span><time>16:00<em>17:00</em></time><div><h3>Film Screenings</h3><p>Share your team's work with the audience.</p></div></li>
-    <li class="reveal"><span class="route-index">03</span><time>17:00<em>17:15</em></time><div><h3>Judging</h3><p>The jury reviews each film and selects the winners.</p></div></li>
-    <li class="reveal"><span class="route-index">04</span><time>17:15<em>18:00</em></time><div><h3>Awards &amp; Closing</h3><p>Celebrate the teams and wrap up the event.</p></div></li>
+    <li class="reveal"><span class="route-index">01</span><time datetime="09:00">09:00<em>AM · KICKOFF</em></time><div><h3>Theme Reveal &amp; Kickoff</h3><p>Get the brief, lock your concept, and start the clock.</p></div><span class="timeline-clip">THEME_REVEAL <i>◆ ◆</i></span></li>
+    <li class="reveal"><span class="route-index">02</span><time>09:00—16:00<em>7-HOUR WINDOW</em></time><div><h3>Campus Filming &amp; Post-Production</h3><p>Capture fresh footage on campus and edit your original 30-second story.</p></div><span class="timeline-clip clip-b">V1 · A1 <i>◆</i></span></li>
+    <li class="reveal"><span class="route-index">03</span><time datetime="16:00">04:00<em>PM · DEADLINE</em></time><div><h3>Final Render Submission</h3><p>Export and submit your final video before the deadline.</p></div><span class="timeline-clip clip-c">FINAL_RENDER.mp4</span></li>
   </ol>
 </section>
 
 <section id="faq" class="intel-section">
-  <div class="section-stamp reveal"><span>USEFUL INFORMATION</span><b>03 / FAQ</b></div>
-  <h2 class="reveal">GOOD TO <b>KNOW</b></h2>
+  <div class="section-stamp reveal"><span>03 — RULES &amp; CONSTRAINTS</span><b>READ BEFORE EXPORT</b></div>
+  <h2 class="reveal">THE CUT-OFFS. <b>THE RULES.</b></h2>
   <div class="faq-list reveal">
     <details>
-      <summary>How many people can join a team?</summary>
-      <p>Each application is for a team of four. Add all four members when you apply.</p>
+      <summary>30-second maximum runtime</summary>
+      <p>Your finished video must be no longer than 30 seconds. Keep the final export within the limit.</p>
     </details>
     <details>
-      <summary>Does applying guarantee a place?</summary>
-      <p>No. Organizers review applications and select up to 10 crews. The organizers will contact selected teams separately.</p>
+      <summary>Film during the seven-hour window</summary>
+      <p>Filming and editing take place on campus during the event window, from the 09:00 AM theme reveal to the 04:00 PM final render deadline.</p>
     </details>
     <details>
-      <summary>What kind of story should we tell?</summary>
-      <p>Create a short film in the island-inspired setting. You will have seven hours to develop, shoot, and edit your final cut.</p>
+      <summary>No pre-shot footage</summary>
+      <p>All footage used in your entry must be filmed during the challenge. Do not use pre-shot or stock footage.</p>
     </details>
     <details>
-      <summary>What happens after the screenings?</summary>
-      <p>Films are screened from 16:00, followed by judging and rewards.</p>
+      <summary>Crew size limit</summary>
+      <p>Each crew is limited to four members. Add all four people to the registration form.</p>
     </details>
     <details>
-      <summary>Where is the event, and is there a fee?</summary>
-      <p>The event is at the University Campus of Djilali Liabes University. Check with WaveZ Club for the exact room and fee details.</p>
+      <summary>Where is the challenge hosted?</summary>
+      <p>On campus at the Faculty of Electrical Engineering, Djillali Liabes University, Sidi Bel Abbès. Follow Wavez Club for the exact room and submission instructions.</p>
     </details>
     <details>
-      <summary>Can we change our crew manifest after submitting?</summary>
-      <p>The website does not currently offer edits. Contact the organizers if your crew needs to correct its application.</p>
+      <summary>When is the secret theme revealed?</summary>
+      <p>The theme is revealed live at 09:00 AM on Saturday, at the challenge kickoff.</p>
     </details>
   </div>
 </section>
 
 <section id="register" class="manifest-section">
-  <div class="section-stamp reveal"><span>TEAM REGISTRATION</span><b>04 / APPLY</b></div>
-  <div class="manifest-heading reveal"><div><h2>REGISTER YOUR <b>TEAM</b></h2><p class="section-intro">Register your four-person team and the team leader's email. Organizers will review applications and contact selected teams separately.</p></div><div class="manifest-seal">WZ<br><small>FIELD UNIT</small></div></div>
+  <div class="section-stamp reveal"><span>04 — CREW REGISTRATION</span><b>NEW PROJECT</b></div>
+  <div class="manifest-heading reveal"><div><h2>BUILD YOUR <b>CREW.</b></h2><p class="section-intro">Set up your project team. Add the crew lead and all three members below.</p></div><div class="manifest-seal">WZ<br><small>CREW FILE</small></div></div>
   <div class="card manifest-card reveal">
-    <div class="field"><label for="teamName">Team name</label><input id="teamName" maxlength="40" placeholder="e.g. Frame Chasers"></div>
-    <div class="field"><label for="leaderEmail">Team leader email</label><input id="leaderEmail" type="email" maxlength="254" autocomplete="email" placeholder="leader@example.com" required></div>
+    <div class="project-bar"><span><i></i> UNTITLED_PROJECT</span><span>SETUP · 01</span></div>
+    <div class="field"><label for="teamName">Crew / project name</label><input id="teamName" maxlength="40" placeholder="e.g. Frame by Frame"></div>
+    <div class="field"><label for="leaderEmail">Crew lead email</label><input id="leaderEmail" type="email" maxlength="254" autocomplete="email" placeholder="lead@example.com" required></div>
     <div class="members" id="members"></div>
-    <p class="hint">Your crew leader's email and members' contact details stay private and are visible only to organizers. Instagram and portfolio links are optional. Submitted crews are never shown publicly.</p>
-    <button id="submit" class="btn" disabled>TRANSMIT APPLICATION</button>
+    <p class="hint">Contact details are private and visible only to organizers. Instagram and portfolio links are optional. Crew submissions are never shown publicly.</p>
+    <button id="submit" class="btn" disabled>CREATE REGISTRATION <span aria-hidden="true">↗</span></button>
     <div id="msg" class="msg"></div>
   </div>
 </section>
 
 </main>
 
-<div class="ambience-control">
-  <audio id="islandAudio" loop preload="none">
-    <source src="assets/forest-wind-quiet-loop.wav" type="audio/wav">
-  </audio>
-  <button id="audioToggle" type="button" aria-pressed="false" aria-describedby="audioStatus"><span aria-hidden="true">♫</span> PLAY ISLAND AMBIENCE</button>
-  <span id="audioStatus" role="status" aria-live="polite">Trying to start island ambience…</span>
-</div>
-<div id="toast"><small>APPLICATION RECEIVED</small><b>THANK YOU</b></div>
+<div id="toast"><small>PROJECT FILE CREATED</small><b>YOU’RE IN.</b></div>
 <footer>
-  BEHIND THE LENS · First edition by WaveZ Club, Electrical Department, Djilali Liabes University. An independent student film event inspired by a remote island setting.
-  <details class="media-credits">
-    <summary>MEDIA CREDITS</summary>
-    <small>Island photo: <a href="https://commons.wikimedia.org/wiki/File:Jellyfish_Lake_aerial_(March_2008).jpg" target="_blank" rel="noopener noreferrer">Lukas, “Jellyfish Lake aerial (March 2008)”</a>, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.<br>Wind recording: <a href="https://freesound.org/people/dobroide/sounds/476183/" target="_blank" rel="noopener noreferrer">“Forest ambiance on a windy day” by dobroide, Freesound #476183</a>.</small>
-  </details>
+  <span>WAVEZ CLUB · BEHIND THE LENS</span>
+  <span>FACULTY OF ELECTRICAL ENGINEERING · DJILLALI LIABES UNIVERSITY · SIDI BEL ABBÈS</span>
 </footer>
 <script>
   window.VCC_SUPABASE_URL = 'https://qiaubiazoydboltuepnw.supabase.co';
