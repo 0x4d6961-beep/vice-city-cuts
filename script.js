@@ -1,6 +1,6 @@
 /* ============ CONFIG – edit these ============ */
 const CONFIG = {
-  EVENT_DATE: new Date(2026, 11, 12, 9, 0),  // year, month (0 = Jan), day, hour, minute
+  EVENT_DATE: new Date(2026, 11, 12, 8, 30),  // year, month (0 = Jan), day, hour, minute
   MEMBERS_PER_TEAM: 4
 };
 /* ============================================= */

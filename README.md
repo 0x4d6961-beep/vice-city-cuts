@@ -1,6 +1,6 @@
-# BEHIND THE LENS — 30s Video Editing Challenge
+# BEHIND THE LENS — Short Film Challenge
 
-A static registration website for BEHIND THE LENS, Wavez Club's 30s Video Editing Challenge, hosted at the Faculty of Electrical Engineering, Djillali Liabes University, Sidi Bel Abbès. The event runs from the live theme reveal at Saturday 09:00 AM to the final render deadline at 04:00 PM. Each crew has four members and submits an original video no longer than 30 seconds.
+A static registration website for BEHIND THE LENS, Wavez Club's short-film challenge, hosted at the Faculty of Electrical Engineering, Djillali Liabes University, Sidi Bel Abbès. Check-in is at 08:30 AM, the opening ceremony and theme reveal run from 09:00 to 10:00 AM, and crews script and film from 10:00 AM to 04:00 PM. Off-campus filming is allowed only with an organizer accompanying the crew. All crews must return to the event base by 04:00 PM; a late return means disqualification. The 04:00–05:00 PM block is reserved for editing and export, followed by the closing ceremony at 05:00 PM. Each four-person crew submits an original film between one and two minutes long, inclusive.
 
 ## Project files
 
@@ -9,11 +9,11 @@ A static registration website for BEHIND THE LENS, Wavez Club's 30s Video Editin
 | `index.html` | Challenge content, registration fields, and public Supabase URL/key |
 | `styles.css` | Responsive video-editing studio design and timeline motifs |
 | `script.js` | Countdown, form validation, and registration RPC |
-| `Gemini_Generated_Image_pgy20qpgy20qpgy2.jfif` | Home hero background image |
+| `Gemini_Generated_Image_m6erllm6erllm6er.jfif` | Home hero background image |
 | `assets/focus-cursor.svg` | Editing-style focus cursor |
 | `supabase/migrations/` | Database schema, registration RPC, access controls, and status migrations |
 
-The visual design uses a studio-dark palette with an editing timeline, viewfinder details, and timecode labels. The home background shifts with page scrolling, and the title has a projector-style light sweep. The startup screen animates V1/A1 tracks assembling an edit. There is no music or looping audio; a one-shot shutter is requested at launch (deferred until the first gesture if autoplay is blocked), with short field-click and registration cues.
+The visual design uses the black, turquoise, and celestial-green studio palette with an editing timeline, viewfinder details, and timecode labels. The home background shifts with page scrolling, and the title has a projector-style light sweep. The startup screen animates V1/A1 tracks assembling an edit. There is no music or looping audio; a one-shot shutter is requested at launch (deferred until the first gesture if autoplay is blocked), with short field-click and registration cues.
 
 ## Supabase setup
 
